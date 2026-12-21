@@ -349,24 +349,32 @@
   </section>
 
   <!-- EXPERIENCE -->
+  <style>
+  .more{display:inline-block; margin-top:18px; padding:9px 18px; border:1px solid var(--accent); border-radius:999px; color:var(--accent); font-size:14px; font-weight:600; text-decoration:none;}
+  .more:hover{background:var(--accent); color:#000;}
+  .ph{display:flex; align-items:center; justify-content:center; color:var(--text-faint);}
+</style>
   <section class="experience" id="experience">
     <div class="eyebrow">Experience</div>
     <h2>Experience</h2>
-
     <div class="aircraft-experience">
       <div class="aircraft-card">
         <div class="aircraft-org">Rocket Propulsion Lab | Aug 2024 &#8211; June 2025</div>
-        <div class="aircraft-role">Structures Team</div>
-        <p class="aircraft-description">
-          Designed and CAD-modeled avionics bay. Conducted ultimate load testing on recovery hardware (U-bolts, eyebolts, bulkheads, all-thread rods) and continuity testing to validate structural and separation system integrity. Fabricated carbon fiber body tube and nose cone via filament winding and hand layup, and machined aluminum and fiberglass bulkheads, charge wells, and fins on manual mills and lathes.
-        </p>
+        <div class="aircraft-role">Structures Lead</div>
+        <p class="aircraft-description">Designed and CAD-modeled avionics bay. Conducted ultimate load testing on recovery hardware (U-bolts, eyebolts, bulkheads, all-thread rods) and continuity testing to validate structural and separation system integrity. Fabricated carbon fiber body tube and nose cone via filament winding and hand layup, and machined aluminum and fiberglass bulkheads, charge wells, and fins on manual mills and lathes.</p>
+        
       </div>
-
       <div class="aircraft-card">
-        <div class="aircraft-org">Personal Project | Jan 2026 &#8211; Apr 2026</div>
-        <div class="aircraft-role">High-Power Rocket (L1 Certified)</div>
-        <p class="aircraft-description">
-          Designed and built a L1 rocket from scratch with an onboard camera. Ran OpenRocket and ANSYS Fluent CFD analysis to optimize airframe shape and stability, 3D-printed the nosecone and camera mount, and laser-cut centering rings and fins for assembly. Designed and integrated the recovery system, achieving L1 certification at 714 ft apogee.        </p>
+        <div class="aircraft-org">Personal Project | Aug 2026 &#8211; Present</div>
+        <div class="aircraft-role">Level 2 High-Power Rocket</div>
+        <p class="aircraft-description">Designing and building a Level 2 rocket on my own: fiberglass-reinforced airframe, recovery system, avionics bay, custom altimeter and two onboard cameras. Certification flight planned for January 2027.</p>
+        <a class="more" href="l2-rocket.html">Read the design process</a>
+      </div>
+      <div class="aircraft-card">
+        <div class="aircraft-org">Independent Project | Aug 2026 &#8211; Present</div>
+        <div class="aircraft-role">Flying-Wing UAV</div>
+        <p class="aircraft-description">Designing and fabricating a tailless UAV with foam-core, balsa-skinned wings, including load path evaluation and custom 3D-printed spar jigs.</p>
+        <a class="more" href="flying-wing-uav.html">Read the design process</a>
       </div>
     </div>
   </section>
@@ -376,47 +384,46 @@
     <div class="eyebrow">Project gallery</div>
     <h2>Selected work</h2>
     <p class="section-sub">Design, fabrication, and flight. &#8212; From CAD to the launch pad.</p>
-
     <div class="work-gallery">
       <div class="work-card">
-        <img class="work-image" src="https://images.squarespace-cdn.com/content/6a8daf3a0c08394e500b2e00/6ac5ae82-2f94-40f9-8468-0b576f0ce631/AV_bay.png?content-type=image%2Fpng" alt="Rendered avionics bay assembly for the Starlance rocket" loading="lazy">
-        <div class="work-name">Starlance Avionics Bay Assembly (Onshape)</div>
-        <p class="work-description">
-Designed and modeled the full avionics bay for Starlance, our IREC 2025 competition rocket! Every section has a job. Dual Stratologgers and an SRAD flight computer for reliable dual deployment, three onboard cameras and air-data sensors in the chamber, and a dedicated Li-Ion battery bay powering live telemetry and video back to our ground station.        </p>
+        <img class="work-image" src="images/l2-rocket.jpg" alt="Level 2 rocket build" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;work-image ph&quot;&gt;Photo coming soon&lt;/div&gt;'">
+        <div class="work-name">Level 2 Rocket Build</div>
+        <p class="work-description">Fiberglass-reinforced airframe, custom altimeter and dual cameras, headed for a January 2027 certification flight.</p>
+        <a class="more" href="l2-rocket.html">Read the design process</a>
       </div>
-
       <div class="work-card">
-        <img class="work-image" src="https://images.squarespace-cdn.com/content/6a8daf3a0c08394e500b2e00/eb77199d-fa07-4f80-944e-208279c4d733/fin_machining.png?content-type=image%2Fpng" alt="Waterjet-cut fiberglass fin being machined on a mill" loading="lazy">
-        <div class="work-name">Waterjet-Cut &amp; Machined Fiberglass Fins</div>
-        <p class="work-description">
-Cut Starlance's fins in-house from 0.25 in G10 fiberglass using a waterjet, then took them to the mill to shape a true airfoil profile. Chamfered at 7° down to 1 inch from the edge. A great hands-on reminder that aerodynamics starts on the shop floor!        </p>
+        <img class="work-image" src="images/uav.jpg" alt="Flying-wing UAV build" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;work-image ph&quot;&gt;Photo coming soon&lt;/div&gt;'">
+        <div class="work-name">Flying-Wing UAV</div>
+        <p class="work-description">A tailless aircraft with vacuum-bagged, balsa-skinned foam wings and 3D-printed spar jigs.</p>
+        <a class="more" href="flying-wing-uav.html">Read the design process</a>
       </div>
-
-      <div class="work-card">
-        <img class="work-image" src="https://images.squarespace-cdn.com/content/6a8daf3a0c08394e500b2e00/73dd8ef4-4382-4eb4-9069-bf0cfb63dced/DSC02532.JPG?content-type=image%2Fjpeg" alt="Final pre-flight wiring check on the L1 rocket" loading="lazy">
-        <div class="work-name">L1 Rocket &#8212; Final Pre-Flight Prep</div>
-        <p class="work-description">
-The moment before launch! Wiring up ignition on my Level 1 rocket, built completely from scratch. From CAD to fabrication to this final systems check on the pad.
-        </p>
-      </div>
-    </div>
-
-    <div class="work-gallery-2col">
-      <div class="work-card">
-        <img class="work-image" src="https://images.squarespace-cdn.com/content/6a8daf3a0c08394e500b2e00/4882aec4-9805-44a0-aa53-2a9a2224e5cd/awards.jpg?content-type=image%2Fjpeg" alt="Team holding a 4th place award at IREC 2025" loading="lazy">
-        <div class="work-name">4th Place &#8212; IREC 2025</div>
-        <p class="work-description">
-Thrilled to place 4th in the Student Researched and Developed 10K ft category at IREC 2025 in Midland, TX. Competing against 172 university teams from around the world. An incredible experience seeing Starlance fly at the world's largest collegiate rocketry competition!        </p>
-      </div>
-
       <div class="work-card">
         <video class="work-image" src="https://github.com/nomine-code/L1/raw/refs/heads/main/launch_l1.mp4" controls muted playsinline></video>
-        <div class="work-name">Onboard Flight Video &#8212; L1 Certification</div>
-        <p class="work-description">
-Onboard footage from my Level 1 certification flight. You can really see the roll during ascent! Lots of great data to learn from, and L2 is already in the works with a focus on improving altitude and roll control.        </p>
+        <div class="work-name">L1 Certification Launch Video</div>
+        <p class="work-description">Onboard footage from my Level 1 certification flight. You can really see the roll during ascent! Lots of great data to learn from, and L2 is already in the works with a focus on improving altitude and roll control.</p>
+        
+      </div>
+      <div class="work-card">
+        <img class="work-image" src="https://images.squarespace-cdn.com/content/6a8daf3a0c08394e500b2e00/73dd8ef4-4382-4eb4-9069-bf0cfb63dced/DSC02532.JPG?content-type=image%2Fjpeg" alt="Final pre-flight wiring check on the L1 rocket" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;work-image ph&quot;&gt;Photo coming soon&lt;/div&gt;'">
+        <div class="work-name">L1 Rocket</div>
+        <p class="work-description">The moment before launch! Wiring up ignition on my Level 1 rocket, built completely from scratch. From CAD to fabrication to this final systems check on the pad.</p>
+        
+      </div>
+      <div class="work-card">
+        <img class="work-image" src="https://images.squarespace-cdn.com/content/6a8daf3a0c08394e500b2e00/6ac5ae82-2f94-40f9-8468-0b576f0ce631/AV_bay.png?content-type=image%2Fpng" alt="Rendered Starlance avionics bay" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;work-image ph&quot;&gt;Photo coming soon&lt;/div&gt;'">
+        <div class="work-name">RPL Structures: Starlance</div>
+        <p class="work-description">I designed and modeled the full avionics bay for Starlance, our IREC 2025 rocket, with dual Stratologgers, an SRAD flight computer, three cameras and live telemetry. I also waterjet-cut and machined its G10 fiberglass fins.</p>
+        
+      </div>
+      <div class="work-card">
+        <img class="work-image" src="https://images.squarespace-cdn.com/content/6a8daf3a0c08394e500b2e00/4882aec4-9805-44a0-aa53-2a9a2224e5cd/awards.jpg?content-type=image%2Fjpeg" alt="Team holding a 4th place award at IREC 2025" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;work-image ph&quot;&gt;Photo coming soon&lt;/div&gt;'">
+        <div class="work-name">IREC 2025 with RPL: 4th Place</div>
+        <p class="work-description">4th place in the Student Researched and Developed 10K ft category in Midland, TX, competing against 172 university teams from around the world. An incredible experience seeing Starlance fly!</p>
+        
       </div>
     </div>
   </section>
+
 
   <!-- RESUME -->
   <section class="resume" id="resume">
