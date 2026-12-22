@@ -33,23 +33,30 @@
 <li>Hook for bungee launch</li>
 <li>Aspect ratio high enough to land on grass without wheels</li>
 </ul>
+
 <h2>Airfoil and planform</h2>
 <p>A flying wing has no horizontal tail, so it uses a reflexed airfoil for pitch stability. I chose the PW75 for its very small pitching moment coefficient, which reduces the elevon deflection needed to trim and so limits trim drag.</p>
 <p>I considered wing twist so the tips would reach stall later than the root. Because twist was difficult to manufacture, I went with a swept, untwisted wing.</p>
+
 <h2>Quarter-scale test glider</h2>
 <p>To check whether the layout would fly, I built a quarter-scale glider from foam and glue, shaped with modeling clay, and set it up to represent the full-size wing loading and center of gravity.</p>
+<div class="figs"><figure><img src="images/quarterglider.jpg" alt="Quarter scale glider" loading="lazy"><figcaption>Quarter scale glider</figcaption></figure></div>
+
 <h2>Aerodynamics</h2>
 <p>I estimated the wing’s maximum lift coefficient with Raymer’s method, using 2D airfoil data from airfoiltools.com.</p>
 <div class="figs"><figure><img src="images/CLmaxequation.jpg" alt="Maximum lift coefficient equation" loading="lazy"><figcaption>Maximum lift coefficient equation</figcaption></figure></div>
 <p>Drag came from AVL together with a component drag buildup. Maximum lift-to-drag ratio occurs at C<sub>L</sub> = 0.52 and C<sub>D</sub> = 0.041, an L/D of about 12.7.</p>
 <div class="figs"><figure><img src="images/ClvsCd.jpg" alt="Lift versus drag coefficient" loading="lazy"><figcaption>Lift versus drag coefficient</figcaption></figure><figure><img src="images/avl.jpg" alt="AVL model" loading="lazy"><figcaption>AVL model</figcaption></figure></div>
+
 <h2>Weight and balance</h2>
 <p>I located the longitudinal center of gravity with a component buildup of each part’s weight and position.</p>
 <div class="figs"><figure><img src="images/cgestimation.jpg" alt="Center of gravity estimate" loading="lazy"><figcaption>Center of gravity estimate</figcaption></figure></div>
+
 <h2>Stability and control</h2>
 <p>For stable flight, the aircraft needs a natural restoring moment in pitch. I found the neutral point in AVL. A negative slope of the pitching moment curve, with the center of gravity ahead of the neutral point, indicates longitudinal static stability.</p>
 <p>I sized the winglets by similarity analysis so they are large enough to provide a restoring yaw moment. The elevons were also sized by similarity analysis, then checked in AVL to confirm that their deflection gives enough control moment.</p>
 <div class="figs"><figure><img src="images/controlsurfaceelevon.jpg" alt="Elevon control surface" loading="lazy"><figcaption>Elevon control surface</figcaption></figure></div>
+
 <h2>Structures</h2>
 <p>With no conventional fuselage, the wing alone carries the weight, lift, torsion and control surface loads. The main concern is the spar at the wing root, where bending moment is greatest and bending puts the structure in tension and compression.</p>
 <p>An anti-rotation rod resists twist and holds alignment under torsion. A plywood base board adds bonding area at the root to lower stress there and help against fatigue. I calculated the root bending moment and, using the material’s elastic modulus, the tip deflection.</p>
@@ -70,6 +77,11 @@
 <h2>Launch hook test</h2>
 <p>The bungee launch hook puts a concentrated load into the airframe, so I tested it.</p>
 <div class="figs"><figure><img src="images/hooktest.jpg" alt="Launch hook test" loading="lazy"><figcaption>Launch hook test</figcaption></figure></div>
+
+<h2>Flight test</h2>
+<p>After the fabrication was finished, flight test was performed. Using the bungee launch, the aircraft quickly produced lift and started flying. The flight was successful reaching 40mph and performed a loop.</p>
+<div class="figs"><figure><img src="images/completedpart.jpg" alt="Flight ready aircraft" loading="lazy"><figcaption>Flight ready aircraft</figcaption></figure></div>
+  
 </main>
 </body>
 </html>
