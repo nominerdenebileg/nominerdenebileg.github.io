@@ -6,84 +6,111 @@
 <title>Flying-Wing UAV | Nomin Erdenebileg</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  body{margin:0; background:#0a0d12; color:#e9edf1; font:17px/1.65 'IBM Plex Sans',system-ui,sans-serif;}
-  main{max-width:760px; margin:0 auto; padding:32px 20px 80px;}
-  h1,h2{font-family:'Space Grotesk',system-ui,sans-serif; line-height:1.15;}
-  h1{font-size:clamp(32px,6vw,48px); margin-top:48px;}
-  h2{margin-top:52px; color:#00eeff;}
-  a{color:#00eeff;}
-  .figs{display:flex; flex-wrap:wrap; gap:16px; margin:24px 0;}
-  figure{flex:1 1 280px; margin:0;}
-  img{width:100%; height:auto; border-radius:10px;}
-  figcaption{font-size:14px; opacity:.65;}
+body{margin:0;background:#0a0d12;color:#e9edf1;font:17px/1.65 'IBM Plex Sans',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+h1,h2{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(32px,6vw,48px);margin-top:48px}
+h2{margin-top:52px;color:#00eeff}
+a{color:#00eeff}
+.figs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:24px 0}
+figure{flex:1 1 280px;margin:0;text-align:center}
+figure:only-child{flex:0 1 500px}
+img,video{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px}
+img{width:100%}
+video{width:100%;max-height:80vh}
+figcaption{font-size:14px;opacity:.65}
+.eq{background:#0d1219;border-left:3px solid #00eeff;padding:12px 18px;overflow-x:auto;font-family:Cambria,Georgia,serif}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{border-bottom:1px solid #ffffff22;padding:8px}
 </style>
 </head>
 <body>
 <main>
 <a href="index.html#projects">Back to projects</a>
 <h1>Flying-Wing UAV</h1>
-<p>A 3 lb flying-wing UAV, designed to balance low weight with flight performance.</p>
+<p>A 3 lb class tailless UAV, designed and built indepently.</p>
 <div class="figs"><figure><img src="images/initialdesign.jpg" alt="Initial design" loading="lazy"><figcaption>Initial design</figcaption></figure></div>
+
 <h2>Requirements</h2>
-<ul>
-<li>Wingspan under 60 in and thickness under 2.5 in</li>
-<li>Takeoff weight under 3.5 lb</li>
-<li>Two elevons</li>
-<li>Room for a 4 × 2 × 2 in sensor package</li>
-<li>Hook for bungee launch</li>
-<li>Aspect ratio high enough to land on grass without wheels</li>
-</ul>
+<div class="tw"><table><tr><td>Requirement</td><td>Limit</td><td>As built</td></tr><tr><td>Wingspan</td><td>under 60 in</td><td>58 in</td></tr><tr><td>Takeoff weight</td><td>under 3.5 lb (target 3 lb)</td><td>3.25 lb</td></tr><tr><td>Payload</td><td>4 × 2 × 2 in, 6 oz</td><td>Carried in center bay</td></tr><tr><td>Control</td><td>Tailless, two elevons</td><td>Met</td></tr><tr><td>Launch and landing</td><td>Bungee, grass, no wheels</td><td>Flown</td></tr></table></div>
 
-<h2>Airfoil and planform</h2>
-<p>A flying wing has no horizontal tail, so it uses a reflexed airfoil for pitch stability. I chose the PW75 for its very small pitching moment coefficient, which reduces the elevon deflection needed to trim and so limits trim drag.</p>
-<p>I considered wing twist so the tips would reach stall later than the root. Because twist was difficult to manufacture, I went with a swept, untwisted wing.</p>
+<h2>Wing sizing and airfoil</h2>
+<div class="tw"><table><tr><td>Area 754 in² (5.24 ft²)</td><td>Aspect ratio 4.46</td></tr><tr><td>Root / tip chord 20 / 6 in</td><td>Taper 0.3</td></tr><tr><td>MAC 14.26 in</td><td>Sweep 30° (c/4), 34.9° (LE)</td></tr><tr><td>Twist 0°</td><td>Dihedral 0°</td></tr></table></div>
+<p>The long root chord fits the payload inside the wing, at the cost of aspect ratio. Sweep moves the aerodynamic center aft to build static margin. Reflexed airfoils were compared in AVL and the PW75 was chosen for its minimal pitching moment at the cruise angle of attack, which keeps trim deflection and trim drag low. Twist would delay tip stall but was hard to manufacture, so the wing is untwisted.</p>
 
-<h2>Quarter-scale test glider</h2>
-<p>To check whether the layout would fly, I built a quarter-scale glider from foam and glue, shaped with modeling clay, and set it up to represent the full-size wing loading and center of gravity.</p>
-<div class="figs"><figure><img src="images/quarterglider.jpg" alt="Quarter scale glider" loading="lazy"><figcaption>Quarter scale glider</figcaption></figure></div>
+<h2>Quarter-scale glider</h2>
+<p>I matched the glider’s wing loading to the full-size design. Early flights showed a slight dive (nose-heavy), so I removed clay from the nose until it glided steadily. Predicted and actual glider CG agreed within 0.19 in.</p>
+<div class="figs"><figure><img src="images/quarterglider.jpg" alt="Quarter-scale glider" loading="lazy"><figcaption>Quarter-scale glider</figcaption></figure></div>
 
-<h2>Aerodynamics</h2>
-<p>I estimated the wing’s maximum lift coefficient with Raymer’s method, using 2D airfoil data from airfoiltools.com.</p>
-<div class="figs"><figure><img src="images/CLmaxequation.jpg" alt="Maximum lift coefficient equation" loading="lazy"><figcaption>Maximum lift coefficient equation</figcaption></figure></div>
-<p>Drag came from AVL together with a component drag buildup. Maximum lift-to-drag ratio occurs at C<sub>L</sub> = 0.52 and C<sub>D</sub> = 0.041, an L/D of about 12.7.</p>
-<div class="figs"><figure><img src="images/ClvsCd.jpg" alt="Lift versus drag coefficient" loading="lazy"><figcaption>Lift versus drag coefficient</figcaption></figure><figure><img src="images/avl.jpg" alt="AVL model" loading="lazy"><figcaption>AVL model</figcaption></figure></div>
+<h2>Lift, stall and cruise</h2>
+<p>Maximum lift from Raymer’s Eq. 12.15, with a 2D c<sub>l,max</sub> of 1.2:</p>
+<div class="eq">C<sub>L,max</sub> = 0.9 c<sub>l,max</sub> cos Λ<sub>c/4</sub> = 0.9 × 1.2 × cos 30° = 0.935</div>
+<div class="figs"><figure><img src="images/CLmaxequation.jpg" alt="Maximum lift coefficient" loading="lazy"><figcaption>Maximum lift coefficient</figcaption></figure></div>
+<p>At 3 lb, sea level and a 35 mph (51.3 ft/s) cruise:</p>
+<div class="eq">C<sub>L</sub> = 2W / (ρV²S) = 6 / (0.002379 × 51.33² × 5.236) = 0.183<br>V<sub>stall</sub> = √(2W / (ρSC<sub>L,max</sub>)) = 22.7 ft/s (15.5 mph)</div>
+<p>At the as-built 3.25 lb, stall speed rises by √(3.25/3) to about 23.6 ft/s (16.1 mph).</p>
+
+<h2>Drag polar</h2>
+<p>AVL is inviscid, so Parasitic drag from Raymer’s component buildup (C<sub>D0</sub> = 0.0203) was added to AVL’s induced drag over 0 to 10° angle of attack. Best L/D is near C<sub>L</sub> = 0.52, C<sub>D</sub> = 0.041:</p>
+<div class="eq">(L/D)<sub>max</sub> ≈ 0.52 / 0.041 = 12.7<br>V at best L/D (3 lb) ≈ 30 ft/s (21 mph)</div>
+<p>The 35 mph design cruise is therefore faster than the most efficient speed, trading efficiency for speed margin above stall.</p>
+<div class="figs"><figure><img src="images/ClvsCd.jpg" alt="Drag polar" loading="lazy"><figcaption>Drag polar</figcaption></figure><figure><img src="images/avl.jpg" alt="AVL model" loading="lazy"><figcaption>AVL model</figcaption></figure></div>
 
 <h2>Weight and balance</h2>
-<p>I located the longitudinal center of gravity with a component buildup of each part’s weight and position.</p>
-<div class="figs"><figure><img src="images/cgestimation.jpg" alt="Center of gravity estimate" loading="lazy" style= "max-width: 400px; width: 100%; height: auto;" ><figcaption>Center of gravity estimate</figcaption></figure></div>
+<p>Each component’s weight and SolidWorks CG location was summed about the nose tip:</p>
+<div class="eq">x<sub>CG</sub> = Σ(W<sub>i</sub> x<sub>i</sub>) / ΣW<sub>i</sub></div>
+<p>This predicted 3 lb 0.9 oz with the CG at 9.05 in.</p>
+<div class="figs"><figure><img src="images/cgestimation.jpg" alt="Center of gravity estimate" loading="lazy"><figcaption>Center of gravity estimate</figcaption></figure></div>
 
 <h2>Stability and control</h2>
-<p>For stable flight, the aircraft needs a natural restoring moment in pitch. I found the neutral point in AVL. A negative slope of the pitching moment curve, with the center of gravity ahead of the neutral point, indicates longitudinal static stability.</p>
-<p>I sized the winglets by similarity analysis so they are large enough to provide a restoring yaw moment. The elevons were also sized by similarity analysis, then checked in AVL to confirm that their deflection gives enough control moment.</p>
-<div class="figs"><figure><img src="images/controlsurfaceelevon.jpg" alt="Elevon control surface" loading="lazy" style= "max-width: 400px; width: 100%; height: auto;" ><figcaption>Elevon control surface</figcaption></figure></div>
+<p>With the neutral point from AVL at 12.05 in:</p>
+<div class="eq">SM = (x<sub>NP</sub> − x<sub>CG</sub>) / MAC<br>Design: (12.05 − 9.05) / 14.26 = 21%<br>As built: (12.05 − 9.75) / 14.26 = 16%</div>
+<p>A positive margin gives a restoring pitching moment. Winglets (27 in² flat plates) provide restoring yaw moment. Elevons (20% chord, 30 to 80% semispan) were sized against commercial R/C wings, and AVL predicted only −0.37° of deflection to trim in cruise.</p>
+<div class="figs"><figure><img src="images/controlsurfaceelevon.jpg" alt="Elevon control surface" loading="lazy"><figcaption>Elevon control surface</figcaption></figure></div>
 
-<h2>Structures</h2>
-<p>With no conventional fuselage, the wing alone carries the weight, lift, torsion and control surface loads. The main concern is the spar at the wing root, where bending moment is greatest and bending puts the structure in tension and compression.</p>
-<p>An anti-rotation rod resists twist and holds alignment under torsion. A plywood base board adds bonding area at the root to lower stress there and help against fatigue. I calculated the root bending moment and, using the material’s elastic modulus, the tip deflection.</p>
+<h2>Structures and load path</h2>
+<p>With no fuselage or tail, the wing carries lift, weight, torsion and control loads. Lift bends each half upward, so bending moment peaks at the root. For a first estimate I assume elliptical lift, a 3.25 lb aircraft and no inertial relief (conservative):</p>
+<div class="eq">ȳ = 4(b/2) / 3π = 4 × 29 / 3π = 12.3 in<br>M<sub>root</sub> = n (W/2) ȳ = n × 1.625 × 12.3 = 20n lbf·in</div>
+<div class="tw"><table><tr><td>Case</td><td>Load factor</td><td>Root shear per side</td><td>Root moment</td></tr><tr><td>Level flight</td><td>1</td><td>1.6 lbf</td><td>20 lbf·in</td></tr><tr><td>Assumed maneuver limit</td><td>3</td><td>4.9 lbf</td><td>60 lbf·in</td></tr><tr><td>Ultimate (1.5 × limit)</td><td>4.5</td><td>7.3 lbf</td><td>90 lbf·in</td></tr></table></div>
+<p>Spar stress and tip deflection follow from beam theory, σ = Mr / I and EIδ″ = M(y). The load path is: skin pressure into the foam and balsa sandwich, then into the spar, then into the center section. An anti-rotation rod carries torsion alignment, and a ⅛ in plywood baseboard spreads root loads over a larger bonded area. Stress raisers to watch are the elevon cutouts, hinge pins and spar ends.</p>
 <div class="figs"><figure><img src="images/structures.jpg" alt="Structural calculations" loading="lazy"><figcaption>Structural calculations</figcaption></figure></div>
 
+
 <h2>Fabrication</h2>
-<p>I built foam-core, balsa-skinned wings, starting from airfoil templates.</p>
+<p>Foam cores were hot-wire cut between laser-cut templates. The 20 in root and 6 in tip made wire speed hard to match, and the thin trailing edge burned back 1 to 1.5 in; we restored it with balsa.</p>
 <div class="figs"><figure><img src="images/airfoiltemplate.jpg" alt="Airfoil templates" loading="lazy"><figcaption>Airfoil templates</figcaption></figure><figure><img src="images/mainbody.jpg" alt="Main body" loading="lazy"><figcaption>Main body</figcaption></figure></div>
-<p>3D-printed drilling and milling jigs kept the spar features aligned and repeatable.</p>
+<p>A combined 3D-printed jig located two 0.3 in spar holes in each half. A second jig guided a Dremel to mill the center section, 2 in each side of the centerline.</p>
 <div class="figs"><figure><img src="images/drillingjig.jpg" alt="Spar drilling jig" loading="lazy"><figcaption>Spar drilling jig</figcaption></figure><figure><img src="images/millingjig.jpg" alt="Milling jig" loading="lazy"><figcaption>Milling jig</figcaption></figure></div>
-<p>The skins were bonded to the cores by vacuum bagging, and the spars and reinforced interfaces were joined with adhesive.</p>
+<p>Balsa skins were bonded with moisture-activated Gorilla Glue, vacuum bagged overnight, and the halves and spars joined with 30-minute epoxy.</p>
 <div class="figs"><figure><img src="images/vacuumbagging.jpg" alt="Vacuum bagging" loading="lazy"><figcaption>Vacuum bagging</figcaption></figure><figure><img src="images/pressurenumber.jpg" alt="Vacuum pressure reading" loading="lazy"><figcaption>Vacuum pressure reading</figcaption></figure><figure><img src="images/glueing.jpg" alt="Adhesive bonding" loading="lazy"><figcaption>Adhesive bonding</figcaption></figure></div>
 
 <h2>Integration</h2>
-<p>The airframe holds the pitot tube, servos and payload, with access through a hatch and canopy.</p>
+<p>The canopy is laser-cut walls, two trusses and a thin balsa skin, chosen over a fully printed part to save weight.</p>
 <div class="figs"><figure><img src="images/pitottubemounting.jpg" alt="Pitot tube mount" loading="lazy"><figcaption>Pitot tube mount</figcaption></figure><figure><img src="images/servohatch.jpg" alt="Servo hatch" loading="lazy"><figcaption>Servo hatch</figcaption></figure><figure><img src="images/canopy.jpg" alt="Canopy" loading="lazy"><figcaption>Canopy</figcaption></figure><figure><img src="images/closedcanopy.jpg" alt="Canopy closed" loading="lazy"><figcaption>Canopy closed</figcaption></figure></div>
 
-<h2>Launch hook test</h2>
-<p>The bungee launch hook puts a concentrated load into the airframe, so I tested it.</p>
-<div class="figs"><figure><img src="images/hook-3view.jpg" alt="hook 3 view drawing" loading="lazy" style= "max-width: 400px; width: 100%; height: auto;"><figcaption>Hook 3 view drawing</figcaption></figure></div>
-<div class="figs"><figure><img src="images/hooktest.jpg" alt="Launch hook test" loading="lazy"><figcaption>Launch hook test</figcaption></figure></div>
+<h2>Bungee launch and hook test</h2>
+<p>An energy balance with a drag-inclusive time-step simulation gave a 42.3 ft bungee stretch and a peak acceleration of about 41 ft/s². Kinetic energy at cruise speed:</p>
+<div class="eq">KE = ½mV² = ½ × (3/32.2) × 51.33² = 123 ft·lbf<br>Peak net force = ma = (3/32.2) × 41 = 3.8 lbf</div>
+<p>I proof-loaded the hook to 5 lbf, about 1.5 times aircraft weight. The hook sits ahead of the CG for a stable launch.</p>
+<div class="figs"><figure><img src="images/hook-3view.jpg" alt="Hook three-view drawing" loading="lazy"><figcaption>Hook three-view drawing</figcaption></figure></div>
+<div class="figs"><figure><img src="images/hooktest.jpg" alt="Hook load test" loading="lazy"><figcaption>Hook load test</figcaption></figure></div>
+
+<h2>Predicted vs as built</h2>
+<div class="tw"><table><tr><td>Parameter</td><td>Predicted</td><td>As built</td></tr><tr><td>Mass</td><td>48.9 oz</td><td>52.0 oz (+6.3%)</td></tr><tr><td>Wing loading</td><td>0.58 lb/ft²</td><td>0.62 lb/ft²</td></tr><tr><td>CG from nose</td><td>9.05 in</td><td>9.75 in (0.70 in aft)</td></tr><tr><td>Static margin</td><td>21%</td><td>16%</td></tr><tr><td>Elevon trim</td><td>−0.37°</td><td>About 0.5 in offset</td></tr></table></div>
+<p>The extra mass came mainly from adhesive and parts missing from the estimate, such as the pitot spar and propeller protector.</p>
 
 <h2>Flight test</h2>
-<p>After the fabrication was finished, flight test was performed. Using the bungee launch, the aircraft quickly produced lift and started flying. The flight was successful reaching 40mph and performed a loop.</p>
-<div class="figs"><figure><img src="images/completedpart.jpg" alt="Flight ready aircraft" loading="lazy" style= "max-width: 500px; width: 100%; height: auto;" ><figcaption>Flight ready aircraft</figcaption></figure></div>
-<div class="figs"><figure><img src="images/explodedview.jpg" alt="Exploded view" loading="lazy" style= "max-width: 500px; width: 100%; height: auto;"><figcaption>Exploded view</figcaption></figure></div>
-  
+<p>On the first flight the pilot needed full elevon to hold level. I reset the servo center by about 0.5 in, after which the aircraft flew smoothly and performed a loop. A control horn that came off was repaired and the aircraft flew again. The trim gap shows that small build deviations in a reflexed wing can outweigh small errors in mass or CG.</p>
+<div class="figs"><figure><img src="images/completedpart.jpg" alt="Flight-ready aircraft" loading="lazy"><figcaption>Flight-ready aircraft</figcaption></figure></div>
+<div class="figs"><figure><img src="images/explodedview.jpg" alt="Exploded view" loading="lazy"><figcaption>Exploded view</figcaption></figure></div>
+<h2>What I would change</h2>
+<p>Use a thicker reflexed airfoil for spar and hinge depth, model build tolerances in CAD, weigh components before freezing the design, and replace the canopy tape with a fastener.</p>
+
+<h2>Flight video</h2>
+<video src="flightvideo.mp4" controls playsinline preload="metadata"></video>
+
+<p><a href="index.html#projects">Back to projects</a></p>
 </main>
 </body>
 </html>
