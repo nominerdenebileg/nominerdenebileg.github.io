@@ -7,32 +7,66 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
   body{margin:0; background:#0a0d12; color:#e9edf1; font:17px/1.65 'IBM Plex Sans',system-ui,sans-serif;}
-  main{max-width:720px; margin:0 auto; padding:32px 20px 80px;}
+  main{max-width:760px; margin:0 auto; padding:32px 20px 80px;}
   h1,h2{font-family:'Space Grotesk',system-ui,sans-serif; line-height:1.15;}
   h1{font-size:clamp(32px,6vw,48px); margin-top:48px;}
   h2{margin-top:52px; color:#00eeff;}
-  a{color:#00eeff;} img{max-width:100%; border-radius:10px;}
-  .todo{border:1px dashed rgba(0,238,255,.35); border-radius:10px; padding:14px 18px; font-size:15px; opacity:.75;}
+  a{color:#00eeff;}
+  .figs{display:flex; flex-wrap:wrap; gap:16px; margin:24px 0;}
+  figure{flex:1 1 280px; margin:0;}
+  img{width:100%; height:auto; border-radius:10px;}
+  figcaption{font-size:14px; opacity:.65;}
 </style>
 </head>
 <body>
 <main>
 <a href="index.html#projects">Back to projects</a>
 <h1>Flying-Wing UAV</h1>
-<p>Independent project, August 2026 to present.</p>
-<p>A tailless flying wing, where structure, aerodynamics and payload all have to fit into one airframe.</p>
-<h2>Initial configuration</h2>
-<p>I developed the initial layout and integrated structural, aerodynamic and payload requirements.</p>
-<div class="todo">To add: mission, span, weight, airfoil, sweep, twist and stability reasoning.</div>
-<h2>Structural load paths</h2>
-<p>I evaluated wing-root bending, spar loading, torsion and stress concentrations at control surfaces and attachment points.</p>
-<div class="todo">To add: lift distribution, load factor, root moment, spar sizing and safety factor.</div>
-<h2>Jigs and fixtures</h2>
-<p>I designed 3D-printed spar-drilling and milling jigs to improve alignment and repeatability.</p>
-<div class="todo">To add: jig CAD, photos in use and measured accuracy.</div>
-<h2>Wing fabrication</h2>
-<p>I built foam-core, balsa-skinned wings with vacuum bagging and adhesive bonding, then integrated spars and reinforced the interfaces.</p>
-<div class="todo">To add: materials, vacuum pressure, cure time, photos and lessons learned.</div>
+<p>A 3 lb flying-wing UAV, designed to balance low weight with flight performance.</p>
+<div class="figs"><figure><img src="images/initialdesign.jpg" alt="Initial design" loading="lazy"><figcaption>Initial design</figcaption></figure></div>
+<h2>Requirements</h2>
+<ul>
+<li>Wingspan under 60 in and thickness under 2.5 in</li>
+<li>Takeoff weight under 3.5 lb</li>
+<li>Two elevons</li>
+<li>Room for a 4 × 2 × 2 in sensor package</li>
+<li>Hook for bungee launch</li>
+<li>Aspect ratio high enough to land on grass without wheels</li>
+</ul>
+<h2>Airfoil and planform</h2>
+<p>A flying wing has no horizontal tail, so it uses a reflexed airfoil for pitch stability. I chose the PW75 for its very small pitching moment coefficient, which reduces the elevon deflection needed to trim and so limits trim drag.</p>
+<p>I considered wing twist so the tips would reach stall later than the root. Because twist was difficult to manufacture, I went with a swept, untwisted wing.</p>
+<h2>Quarter-scale test glider</h2>
+<p>To check whether the layout would fly, I built a quarter-scale glider from foam and glue, shaped with modeling clay, and set it up to represent the full-size wing loading and center of gravity.</p>
+<h2>Aerodynamics</h2>
+<p>I estimated the wing’s maximum lift coefficient with Raymer’s method, using 2D airfoil data from airfoiltools.com.</p>
+<div class="figs"><figure><img src="images/CLmaxequation.jpg" alt="Maximum lift coefficient equation" loading="lazy"><figcaption>Maximum lift coefficient equation</figcaption></figure></div>
+<p>Drag came from AVL together with a component drag buildup. Maximum lift-to-drag ratio occurs at C<sub>L</sub> = 0.52 and C<sub>D</sub> = 0.041, an L/D of about 12.7.</p>
+<div class="figs"><figure><img src="images/ClvsCd.jpg" alt="Lift versus drag coefficient" loading="lazy"><figcaption>Lift versus drag coefficient</figcaption></figure><figure><img src="images/avl.jpg" alt="AVL model" loading="lazy"><figcaption>AVL model</figcaption></figure></div>
+<h2>Weight and balance</h2>
+<p>I located the longitudinal center of gravity with a component buildup of each part’s weight and position.</p>
+<div class="figs"><figure><img src="images/cgestimation.jpg" alt="Center of gravity estimate" loading="lazy"><figcaption>Center of gravity estimate</figcaption></figure></div>
+<h2>Stability and control</h2>
+<p>For stable flight, the aircraft needs a natural restoring moment in pitch. I found the neutral point in AVL. A negative slope of the pitching moment curve, with the center of gravity ahead of the neutral point, indicates longitudinal static stability.</p>
+<p>I sized the winglets by similarity analysis so they are large enough to provide a restoring yaw moment. The elevons were also sized by similarity analysis, then checked in AVL to confirm that their deflection gives enough control moment.</p>
+<div class="figs"><figure><img src="images/controlsurfaceelevon.jpg" alt="Elevon control surface" loading="lazy"><figcaption>Elevon control surface</figcaption></figure></div>
+<h2>Structures</h2>
+<p>With no conventional fuselage, the wing alone carries the weight, lift, torsion and control surface loads. The main concern is the spar at the wing root, where bending moment is greatest and bending puts the structure in tension and compression.</p>
+<p>An anti-rotation rod resists twist and holds alignment under torsion. A plywood base board adds bonding area at the root to lower stress there and help against fatigue. I calculated the root bending moment and, using the material’s elastic modulus, the tip deflection.</p>
+<div class="figs"><figure><img src="images/structures.jpg" alt="Structural calculations" loading="lazy"><figcaption>Structural calculations</figcaption></figure></div>
+<h2>Fabrication</h2>
+<p>I built foam-core, balsa-skinned wings, starting from airfoil templates.</p>
+<div class="figs"><figure><img src="images/airfoiltemplate.jpg" alt="Airfoil templates" loading="lazy"><figcaption>Airfoil templates</figcaption></figure><figure><img src="images/mainbody.jpg" alt="Main body" loading="lazy"><figcaption>Main body</figcaption></figure></div>
+<p>3D-printed drilling and milling jigs kept the spar features aligned and repeatable.</p>
+<div class="figs"><figure><img src="images/drillingjig.jpg" alt="Spar drilling jig" loading="lazy"><figcaption>Spar drilling jig</figcaption></figure><figure><img src="images/millinjig.jpg" alt="Milling jig" loading="lazy"><figcaption>Milling jig</figcaption></figure></div>
+<p>The skins were bonded to the cores by vacuum bagging, and the spars and reinforced interfaces were joined with adhesive.</p>
+<div class="figs"><figure><img src="images/vacuumbagging.jpg" alt="Vacuum bagging" loading="lazy"><figcaption>Vacuum bagging</figcaption></figure><figure><img src="images/pressurenumber.jpg" alt="Vacuum pressure reading" loading="lazy"><figcaption>Vacuum pressure reading</figcaption></figure><figure><img src="images/glueing.jpg" alt="Adhesive bonding" loading="lazy"><figcaption>Adhesive bonding</figcaption></figure></div>
+<h2>Integration</h2>
+<p>The airframe holds the pitot tube, servos and payload, with access through a hatch and canopy.</p>
+<div class="figs"><figure><img src="images/pitottubemounting.jpg" alt="Pitot tube mount" loading="lazy"><figcaption>Pitot tube mount</figcaption></figure><figure><img src="images/servohatch.jpg" alt="Servo hatch" loading="lazy"><figcaption>Servo hatch</figcaption></figure><figure><img src="images/canopy.jpg" alt="Canopy" loading="lazy"><figcaption>Canopy</figcaption></figure><figure><img src="images/closedcanopy.jpg" alt="Canopy closed" loading="lazy"><figcaption>Canopy closed</figcaption></figure></div>
+<h2>Launch hook test</h2>
+<p>The bungee launch hook puts a concentrated load into the airframe, so I tested it.</p>
+<div class="figs"><figure><img src="images/hooktest.jpg" alt="Launch hook test" loading="lazy"><figcaption>Launch hook test</figcaption></figure></div>
 </main>
 </body>
 </html>
