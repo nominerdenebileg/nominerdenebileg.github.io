@@ -31,34 +31,29 @@ td{border-bottom:1px solid #ffffff22;padding:8px}
 <main>
 <a href="index.html#projects">Back to projects</a>
 <h1>Level 2 High-Power Rocket</h1>
-<p>My Level 2 certification rocket, taken from initial design to finished fabrication in one week. Certification flight planned for January 2027.</p>
+<p>My Level 2 certification rocket, taken from initial design to finished fabrication in one week. Certification flight planned on the 9th of January, 2027 in Indiana Rocketry Inc,.</p>
 <div class="figs"><figure><img src="images/l2rockethorizontal.jpg" alt="SolidWorks assembly" loading="lazy"><figcaption>SolidWorks assembly</figcaption></figure></div>
 
 <h2>Design and simulation</h2>
 <p>I started in OpenRocket with a J425 motor, compared nose cone shapes for drag and chose a Von Kármán profile, which is designed for low wave drag. I then modeled the rocket in SolidWorks.</p>
 <div class="figs"><figure><img src="images/openrocket.jpg" alt="OpenRocket simulation" loading="lazy"><figcaption>OpenRocket simulation</figcaption></figure></div>
-<div class="tw"><table><tr><td>Length / diameter</td><td>49 in / 4 in</td></tr><tr><td>Mass without / with motor</td><td>73.6 / 95.8 oz</td></tr><tr><td>Motor</td><td>J425-14</td></tr><tr><td>Predicted apogee</td><td>3,238 ft</td></tr><tr><td>Max velocity</td><td>715 ft/s (Mach 0.642)</td></tr><tr><td>Max acceleration</td><td>508 ft/s² (15.8 g)</td></tr><tr><td>CG / CP from nose</td><td>29.10 / 35.59 in</td></tr></table></div>
-<div class="eq">Static margin = (x<sub>CP</sub> − x<sub>CG</sub>) / d = (35.59 − 29.10) / 4 = 1.62 cal</div>
-
+<div class="tw"><table><tr><td>Initial design (before ballast)</td><td></td></tr><tr><td>Length / diameter</td><td>49 in / 4 in</td></tr><tr><td>Mass without / with motor</td><td>78.6 / 101 oz</td></tr><tr><td>Motor</td><td>AeroTech J425-14</td></tr><tr><td>Predicted apogee</td><td>3,135 ft</td></tr><tr><td>Max velocity</td><td>628 ft/s (Mach 0.615)</td></tr><tr><td>Max acceleration</td><td>483 ft/s² (15 g)</td></tr><tr><td>CG / CP from nose</td><td>28.126 / 35.59 in</td></tr></table></div>
+<div class="eq">Static margin = (x<sub>CP</sub> − x<sub>CG</sub>) / d = (35.59 − 28.126) / 4 = 1.87 cal</div>
 <h2>Fins and alignment</h2>
 <p>I laser cut the fins, centering rings and a fin alignment jig, then chamfered the fin edges on a belt sander to reduce drag.</p>
 <div class="figs"><figure><img src="images/finnalignmentlasercut.jpg" alt="Laser-cut fins, rings and jig" loading="lazy"><figcaption>Laser-cut fins, rings and jig</figcaption></figure><figure><img src="images/finchamfer.jpg" alt="Chamfering the fin to reduce drag" loading="lazy"><figcaption>Chamfering the fin to reduce drag</figcaption></figure></div>
 <p>The jig held the fins while I epoxied them and the centering rings to the motor tube. A level check confirmed the assembly was square.</p>
 <div class="figs"><figure><img src="images/epoxyfinalignment.jpg" alt="Epoxying in the jig" loading="lazy"><figcaption>Epoxying in the jig</figcaption></figure><figure><img src="images/finalignmentlevel.jpg" alt="Level check" loading="lazy"><figcaption>Level check</figcaption></figure></div>
-
-
 <h2>Airframe assembly</h2>
 <p>The body tube is heavy-duty spiral-wound paper. I cut its fin slots using the jig, slid the bonded fin can into place and added epoxy fillets.</p>
 <div class="figs"><figure><img src="images/fincutoutalignment.jpg" alt="Fin slots" loading="lazy"><figcaption>Fin slots</figcaption></figure><figure><img src="images/insertbodytofin.jpg" alt="Sliding the tube over the fin can" loading="lazy"><figcaption>Sliding the tube over the fin can</figcaption></figure><figure><img src="images/finbodyfilletepoxy.jpg" alt="Fin fillets" loading="lazy"><figcaption>Fin fillets</figcaption></figure></div>
 <p>The nose cone and motor retainer were printed on a Bambu printer at 20% infill.</p>
 <div class="figs"><figure><img src="images/nosenretainer3d.jpg" alt="Nose cone and retainer print setup" loading="lazy"><figcaption>Nose cone and retainer print setup</figcaption></figure></div>
-
 <h2>Fiberglass reinforcement</h2>
 <p><strong>Tip-to-tip:</strong> I traced one panel on paper, added an inch of margin and cut fiberglass and peel ply to that pattern. I wet out the fins, laid the cloth, added a little more epoxy and covered it with peel ply. After cure I trimmed the excess.</p>
 <div class="figs"><figure><img src="images/finfiberglasscutout.jpg" alt="Cloth and pattern" loading="lazy"><figcaption>Cloth and pattern</figcaption></figure><figure><img src="images/epoxyfiberglassfin.jpg" alt="Wetting out" loading="lazy"><figcaption>Wetting out</figcaption></figure><figure><img src="images/epoxypeelply.jpg" alt="Applying peel ply" loading="lazy"><figcaption>Applying peel ply</figcaption></figure><figure><img src="images/tiptotipfiberglassandpeelply.jpg" alt="Tip-to-tip layup" loading="lazy"><figcaption>Tip-to-tip layup</figcaption></figure></div>
 <p><strong>Body tube and avionics bay:</strong> I sanded the tube, cut cloth longer than the circumference and length, repeated the wet layup and sanded until no bumps were visible.</p>
 <div class="figs"><figure><img src="images/airframefiberglassed.jpg" alt="Reinforced airframe" loading="lazy"><figcaption>Reinforced airframe</figcaption></figure><figure><img src="images/avbayfiberglass.jpg" alt="Reinforced avionics bay" loading="lazy"><figcaption>Reinforced avionics bay</figcaption></figure></div>
-
 <h2>Custom avionics bay</h2>
 <p>The bay doubles as the coupler. Three plates sit on three threaded rods between two bulkheads, so it slides apart for access. An L-bracket on the top bulkhead locks it into its tube through three holes, and a larger hole serves the sensors.</p>
 <p>Honeycomb cutouts remove plate material while leaving a connected web of ribs to carry load. This lowers mass, with the threaded rods taking the main axial load between bulkheads.</p>
@@ -69,33 +64,48 @@ td{border-bottom:1px solid #ffffff22;padding:8px}
 <div class="eq">h = 44330 [1 − (P/P<sub>0</sub>)<sup>0.1903</sup>] m</div>
 <p>Two cameras are epoxied on opposite sides to record separation and roll. My L1 rocket rolled heavily with its camera setup, and I expect the symmetric layout to reduce that.</p>
 <div class="ph">Avionics bay layout: coming soon<!-- replace this div with <img src="images/avbaylayout.jpg" alt="Avionics bay layout"> --></div>
-
 <h2>Recovery</h2>
 <p>A 50 in parachute targets 20 ft/s at touchdown, protected by a Nomex cloth and Greenfiber insulation. The shock cord anchors to the top fin-can centering ring and is at least three body lengths (about 12 ft). The extra length gives the separating sections more distance to slow down, which lowers snatch load and the chance of them colliding.</p>
-<div class="eq">v = √(2W / (ρ C<sub>D</sub> A))<br>W = 6.0 lbf, A = 13.6 ft², v = 20 ft/s requires C<sub>D</sub> ≈ 0.92<br>Landing energy ≤ ½(W/g)v² = 37 ft·lbf</div>
+<div class="eq">v = √(2W / (ρ C<sub>D</sub> A))<br>W = 5.50 lbf, A = 13.6 ft², v = 20 ft/s requires C<sub>D</sub> ≈ 0.8<br>Landing energy ≤ ½(W/g)v² = 36 ft·lbf (simulated descent rate about 21 ft/s)</div>
+
+<h2>Flight loads from simulation</h2>
+<p>J425-14 simulation (8 ft rail, 15 mph wind) got converted it to loads.</p>
+<div class="tw"><table><tr><td>Event</td><td>Time</td><td>Value</td></tr><tr><td>Launch rod exit</td><td>0.23 s</td><td>86 ft/s, 15.1° angle of attack, 1.27 cal</td></tr><tr><td>Max acceleration</td><td>0.59 s</td><td>483 ft/s²</td></tr><tr><td>Max thrust</td><td>0.90 s</td><td>102 lbf</td></tr><tr><td>Max dynamic pressure and drag</td><td>1.57 s</td><td>551 psf, 33 lbf drag</td></tr><tr><td>Burnout</td><td>1.65 s</td><td>Mass 5.50 lb, 2.49 cal</td></tr><tr><td>Apogee</td><td>12.6 s</td><td>3,135 ft</td></tr></table></div>
+<p>Whole-rocket normal force is N = q A C<sub>N</sub>, with A = 0.087 ft². Angle of attack is high off the rail but dynamic pressure is low there, so peak N is only 4.8 lbf. For design I add gusts at max q, using C<sub>Nα</sub> ≈ 9.7 /rad taken from the simulation (at Mach 0.39):</p>
+<div class="tw"><table><tr><td>Case at max q</td><td>Angle of attack</td><td>Normal force</td><td>Fin root moment</td></tr><tr><td>15 mph side gust</td><td>1.9°</td><td>15 lbf</td><td>9 lbf·in</td></tr><tr><td>Conservative envelope</td><td>10°</td><td>89 lbf</td><td>54 lbf·in</td></tr></table></div>
+<p>A cross-check agrees: two fins at 35 lbf each plus about 18 lbf from the nose gives 89 lbf.</p>
+
+<h2>Stability fix: wind and nose ballast</h2>
+<p>With an 8 ft rail, simulation showed only 0.89 cal of stability at rail exit. I added 5 oz at the nose shoulder to move the CG forward and set the wind case to 15 mph:</p>
+<div class="tw"><table><tr><td>At rail exit</td><td>Before</td><td>After</td></tr><tr><td>Stability</td><td>0.89 cal</td><td>1.27 cal</td></tr><tr><td>Angle of attack</td><td>19.7°</td><td>15.1°</td></tr><tr><td>Velocity</td><td>86 ft/s</td><td>86 ft/s</td></tr><tr><td>Apogee</td><td>3,150 ft</td><td>3,135 ft</td></tr></table></div>
+<p>15 mph is my wind limit for this configuration. Descent takes about 150 s, for roughly 3,300 ft of drift in a steady 15 mph wind.</p>
 <h2>Fin root bending analysis</h2>
 <p>Fins most often fail at the root. This is a first estimate, assuming a 10° angle of attack at maximum velocity and sea-level density. Fin geometry: root chord 8 in, tip chord 3.5 in, span 3.5 in.</p>
 <div class="eq">q = ½ρV² = ½ × 0.002377 × 715² = 608 psf<br>C<sub>Lα</sub> ≈ 2πAR / (2 + √(4 + AR²)) = 1.76 /rad (AR = 1.22)<br>N = q S C<sub>Lα</sub> α K = 608 × 0.140 × 1.76 × 0.175 × 1.36 ≈ 35 lbf<br>ȳ = (s/3)(c<sub>r</sub> + 2c<sub>t</sub>) / (c<sub>r</sub> + c<sub>t</sub>) = 1.52 in<br>M<sub>root</sub> = N ȳ ≈ 54 lbf·in</div>
 <p>K = 1 + r/(s + r) accounts for body interference. With a safety factor of 2, the design moment is 108 lbf·in. Root bending stress for the bare core is:</p>
 <div class="eq">σ = 6M / (c<sub>r</sub> t²)</div>
-<div class="tw"><table><tr><td>Core thickness</td><td>Stress at 108 lbf·in</td></tr><tr><td>1/8 in</td><td>5,180 psi</td></tr><tr><td>3/16 in</td><td>2,300 psi</td></tr></table></div>
-
+<p>The fin core is ¼ in birch plywood, with a 3.5 in span and 8 in root chord:</p>
+<div class="eq">σ = 6 × 108 / (8 × 0.25²) ≈ 1,300 psi</div>
+<p>Against an assumed conservative bending strength of 40 MPa (5,800 psi), that is a further margin of about 4.5 on top of the safety factor of 2 already in the moment. This ignores the fiberglass. The epoxy joint at the root still needs to be verified by test.</p>
 <h2>Effect of fiberglass</h2>
 <p>Face sheets sit farthest from the neutral axis, so a thin layer adds significant stiffness (per unit chord):</p>
 <div class="eq">D = E<sub>c</sub>t³/12 + E<sub>f</sub> t<sub>f</sub>(t + t<sub>f</sub>)²/2</div>
-<p>With assumed values (t = 0.125 in, t<sub>f</sub> = 0.008 in per face, E<sub>c</sub> = 1.2 Msi, E<sub>f</sub> = 2.5 Msi), bending stiffness rises about 1.9 times. For the thin-walled body tube, the gains in bending and torsion are approximately:</p>
+<p>With assumed values (t = 0.25 in, t<sub>f</sub> = 0.008 in per face, E<sub>c</sub> = 1.2 Msi, E<sub>f</sub> = 2.5 Msi), bending stiffness rises about 1.4 times. For the thin-walled body tube, the gains in bending and torsion are approximately:</p>
 <div class="eq">EI<sub>new</sub>/EI<sub>old</sub> ≈ 1 + E<sub>g</sub>t<sub>g</sub> / (E<sub>p</sub>t<sub>p</sub>)<br>GJ<sub>new</sub>/GJ<sub>old</sub> ≈ 1 + G<sub>g</sub>t<sub>g</sub> / (G<sub>p</sub>t<sub>p</sub>)</div>
+<h2>Fin flutter</h2>
+<p>I used the NACA TN 4197 based estimate for a bare plywood core, with a panel shear modulus of 520 MPa (75,400 psi), sea-level pressure P = 14.7 psi and speed of sound a = 1,116 ft/s:</p>
+<div class="eq">V<sub>f</sub> = a √( G / [ 1.337 AR³ P (λ + 1) / (2 (AR + 2) (t/c)³) ] )<br>AR = 0.61, λ = 0.44, t/c = 0.031<br>V<sub>f</sub> ≈ 1,530 ft/s</div>
+<p>That is about 2.3 times the 676 ft/s simulated maximum, and 2.1 times the 715 ft/s of the initial design. This is a first-order estimate, not a test result.</p>
 <h2>Planned root bending test</h2>
-<p>Clamp the airframe with one fin horizontal and load it through a padded saddle 3 in from the root, in steps, while measuring tip deflection. Unload and check for permanent set or cracking.</p>
+<p>Clamp the airframe with one fin horizontal and load it through a padded saddle 3 in from the root, in steps, while measuring tip deflection. Unload and check for permanent set or cracking. Beam theory predicts only a few hundredths of an inch of deflection at 36 lbf, so a dial indicator is needed.</p>
 <div class="tw"><table><tr><td>Safety factor</td><td>Moment</td><td>Weight at 3 in</td></tr><tr><td>1.5</td><td>81 lbf·in</td><td>27 lbf</td></tr><tr><td>2.0</td><td>108 lbf·in</td><td>36 lbf</td></tr></table></div>
-
 <h2>Finished rocket</h2>
 <p>I painted the rocket blue and yellow, inspired by the Blue Angels.</p>
 <div class="ph">Final rocket photo: coming soon<!-- replace this div with <img src="images/finalrocket.jpg" alt="Final rocket photo"> --></div>
-
 <h2>Flight performance</h2>
-<div class="ph">Predicted vs measured flight data: coming soon<!-- replace this div with <img src="images/flightperformance.jpg" alt="Predicted vs measured flight data"> --></div>
-
+<p>Predicted values from the 15 mph wind simulation. Flight data will be compared here after launch.</p>
+<div class="figs"><figure><svg viewBox="0 0 600 230" style="width:100%" role="img" aria-label="Predicted altitude (ft)"><path d="M40 20V200H580" fill="none" stroke="#888"/><polyline points="40,200 43,200 46,200 50,199 54,199 62,197 65,196 67,195 71,194 74,192 76,191 81,189 84,187 87,185 91,182 95,179 99,176 103,173 107,169 110,167 114,163 117,160 121,157 125,154 129,151 135,146 141,142 147,137 155,132 170,122 184,113 192,109 200,104 210,99 216,96 224,92 235,87 244,83 258,78 273,72 287,66 303,61 315,57 325,54 339,50 353,47 368,43 385,39 402,36 420,33 437,30 454,28 471,26 488,24 505,23 522,22 540,21 557,20 574,20 578,20" fill="none" stroke="#00eeff" stroke-width="3"/><g fill="#e9edf1" font-size="14"><text x="48" y="18">peak 3,135</text><text x="270" y="222">Time, 0 to 12.6 s</text></g></svg><figcaption>Predicted altitude (ft)</figcaption></figure></div>
+<div class="figs"><figure><svg viewBox="0 0 600 230" style="width:100%" role="img" aria-label="Predicted vertical velocity (ft/s)"><path d="M40 20V200H580" fill="none" stroke="#888"/><polyline points="40,200 43,195 46,186 50,177 54,164 62,143 65,134 67,127 71,114 74,106 76,99 81,87 84,79 87,69 91,58 95,48 99,37 103,28 107,20 110,21 114,26 117,30 121,34 125,39 129,43 135,48 141,53 147,59 155,65 170,76 184,85 192,89 200,94 210,99 216,102 224,105 235,110 244,114 258,120 273,125 287,130 303,136 315,139 325,142 339,146 353,150 368,154 385,159 402,163 420,167 437,171 454,175 471,178 488,182 505,185 522,189 540,192 557,196 574,199 578,200" fill="none" stroke="#00eeff" stroke-width="3"/><g fill="#e9edf1" font-size="14"><text x="48" y="18">peak 676</text><text x="270" y="222">Time, 0 to 12.6 s</text></g></svg><figcaption>Predicted vertical velocity (ft/s)</figcaption></figure></div>
 <h2>Flight video</h2>
 <div class="ph">Flight video: coming soon<!-- replace with <video src="l2flightvideo.mp4" controls playsinline></video> --></div>
 <p><a href="index.html#projects">Back to projects</a></p>
