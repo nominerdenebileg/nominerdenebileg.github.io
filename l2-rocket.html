@@ -6,36 +6,88 @@
 <title>Level 2 High-Power Rocket | Nomin Erdenebileg</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  body{margin:0; background:#0a0d12; color:#e9edf1; font:17px/1.65 'IBM Plex Sans',system-ui,sans-serif;}
-  main{max-width:720px; margin:0 auto; padding:32px 20px 80px;}
-  h1,h2{font-family:'Space Grotesk',system-ui,sans-serif; line-height:1.15;}
-  h1{font-size:clamp(32px,6vw,48px); margin-top:48px;}
-  h2{margin-top:52px; color:#00eeff;}
-  a{color:#00eeff;} img{max-width:100%; border-radius:10px;}
-  .todo{border:1px dashed rgba(0,238,255,.35); border-radius:10px; padding:14px 18px; font-size:15px; opacity:.75;}
+body{margin:0;background:#0a0d12;color:#e9edf1;font:17px/1.65 'IBM Plex Sans',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+h1,h2{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(32px,6vw,48px);margin-top:48px}
+h2{margin-top:52px;color:#00eeff}
+a{color:#00eeff}
+.figs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:24px 0}
+figure{flex:1 1 280px;margin:0;text-align:center}
+figure:only-child{flex:0 1 500px}
+img,video{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px}
+img{width:100%}
+video{width:100%;max-height:80vh}
+figcaption{font-size:14px;opacity:.65}
+.eq{background:#0d1219;border-left:3px solid #00eeff;padding:12px 18px;overflow-x:auto;font-family:Cambria,Georgia,serif}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{border-bottom:1px solid #ffffff22;padding:8px}
+
+.ph{border:1px dashed #00eeff66;border-radius:10px;padding:56px 16px;text-align:center;opacity:.7;margin:24px 0}
 </style>
 </head>
 <body>
 <main>
 <a href="index.html#projects">Back to projects</a>
 <h1>Level 2 High-Power Rocket</h1>
-<p>Personal project, August 2026 to present. Certification flight planned for January 2027.</p>
-<p>I am independently designing and building this rocket: airframe, recovery system, avionics bay and onboard instrumentation.</p>
-<h2>Requirements and configuration</h2>
-<p>The design has to meet Level 2 certification needs while carrying my own instrumentation.</p>
-<div class="todo">To add: target altitude, motor, dimensions, mass, OpenRocket stability margin and a CAD render.</div>
-<h2>Root bending and reinforcement</h2>
-<p>I performed root-bending analysis and evaluated fiberglass sheet reinforcement to quantify gains in bending and torsional strength.</p>
-<div class="todo">To add: load case, assumptions, equations, material properties and a with/without comparison.</div>
-<h2>Fabrication</h2>
-<p>I fabricated a fiberglass-reinforced airframe.</p>
-<div class="todo">To add: layup schedule, cure process, photos and what you would change.</div>
-<h2>Avionics and cameras</h2>
-<p>I developed a custom onboard altimeter and integrated two cameras for flight data.</p>
-<div class="todo">To add: sensor and microcontroller choice, wiring diagram, firmware logic and calibration.</div>
-<h2>Testing</h2>
-<p>I conducted structural and recovery-system testing to prepare for certification.</p>
-<div class="todo">To add: test setups, loads, ejection test results, pass criteria and outcomes.</div>
+<p>My Level 2 certification rocket, taken from initial design to finished fabrication in one week. Certification flight planned for January 2027.</p>
+<div class="figs"><figure><img src="images/l2rockethorizontal.jpg" alt="SolidWorks assembly" loading="lazy"><figcaption>SolidWorks assembly</figcaption></figure></div>
+<h2>Design and simulation</h2>
+<p>I started in OpenRocket with a J425 motor, compared nose cone shapes for drag and chose a Von Kármán profile, which is designed for low wave drag. I then modeled the rocket in SolidWorks.</p>
+<div class="figs"><figure><img src="images/openrocket.jpg" alt="OpenRocket simulation" loading="lazy"><figcaption>OpenRocket simulation</figcaption></figure></div>
+<div class="tw"><table><tr><td>Length / diameter</td><td>49 in / 4 in</td></tr><tr><td>Mass without / with motor</td><td>73.6 / 95.8 oz</td></tr><tr><td>Motor</td><td>J425-14</td></tr><tr><td>Predicted apogee</td><td>3,238 ft</td></tr><tr><td>Max velocity</td><td>715 ft/s (Mach 0.642)</td></tr><tr><td>Max acceleration</td><td>508 ft/s² (15.8 g)</td></tr><tr><td>CG / CP from nose</td><td>29.10 / 35.59 in</td></tr></table></div>
+<div class="eq">Static margin = (x<sub>CP</sub> − x<sub>CG</sub>) / d = (35.59 − 29.10) / 4 = 1.62 cal</div>
+<h2>Fins and alignment</h2>
+<p>I laser cut the fins, centering rings and a fin alignment jig, then chamfered the fin edges on a belt sander to reduce drag.</p>
+<div class="figs"><figure><img src="images/finnalignmentlasercut.jpg" alt="Laser-cut fins, rings and jig" loading="lazy"><figcaption>Laser-cut fins, rings and jig</figcaption></figure></div>
+<p>The jig held the fins while I epoxied them and the centering rings to the motor tube. A level check confirmed the assembly was square.</p>
+<div class="figs"><figure><img src="images/epoxyfinalignment.jpg" alt="Epoxying in the jig" loading="lazy"><figcaption>Epoxying in the jig</figcaption></figure><figure><img src="images/finalignmentlevel.jpg" alt="Level check" loading="lazy"><figcaption>Level check</figcaption></figure></div>
+<h2>Airframe assembly</h2>
+<p>The body tube is heavy-duty spiral-wound paper. I cut its fin slots using the jig, slid the bonded fin can into place and added epoxy fillets.</p>
+<div class="figs"><figure><img src="images/fincutoutalignment.jpg" alt="Fin slots" loading="lazy"><figcaption>Fin slots</figcaption></figure><figure><img src="images/insertbodytofin.jpg" alt="Sliding the tube over the fin can" loading="lazy"><figcaption>Sliding the tube over the fin can</figcaption></figure><figure><img src="images/finbodyfilletepoxy.jpg" alt="Fin fillets" loading="lazy"><figcaption>Fin fillets</figcaption></figure></div>
+<p>The nose cone and motor retainer were printed on a Bambu printer at 20% infill.</p>
+<div class="figs"><figure><img src="images/nosenretainer3d.jpg" alt="Nose cone and retainer print setup" loading="lazy"><figcaption>Nose cone and retainer print setup</figcaption></figure></div>
+<h2>Fiberglass reinforcement</h2>
+<p><strong>Tip-to-tip:</strong> I traced one panel on paper, added an inch of margin and cut fiberglass and peel ply to that pattern. I wet out the fins, laid the cloth, added a little more epoxy and covered it with peel ply. After cure I trimmed the excess.</p>
+<div class="figs"><figure><img src="images/finfiberglasscutout.jpg" alt="Cloth and pattern" loading="lazy"><figcaption>Cloth and pattern</figcaption></figure><figure><img src="images/epoxyfiberglassfin.jpg" alt="Wetting out" loading="lazy"><figcaption>Wetting out</figcaption></figure><figure><img src="images/epoxypeelply.jpg" alt="Applying peel ply" loading="lazy"><figcaption>Applying peel ply</figcaption></figure><figure><img src="images/tiptotipfiberglassandpeelply.jpg" alt="Tip-to-tip layup" loading="lazy"><figcaption>Tip-to-tip layup</figcaption></figure></div>
+<p><strong>Body tube and avionics bay:</strong> I sanded the tube, cut cloth longer than the circumference and length, repeated the wet layup and sanded until no bumps were visible.</p>
+<div class="figs"><figure><img src="images/airframefiberglassed.jpg" alt="Reinforced airframe" loading="lazy"><figcaption>Reinforced airframe</figcaption></figure><figure><img src="images/avbayfiberglass.jpg" alt="Reinforced avionics bay" loading="lazy"><figcaption>Reinforced avionics bay</figcaption></figure></div>
+<h2>Custom avionics bay</h2>
+<p>The bay doubles as the coupler. Three plates sit on three threaded rods between two bulkheads, so it slides apart for access. An L-bracket on the top bulkhead locks it into its tube through three holes, and a larger hole serves the sensors.</p>
+<p>Honeycomb cutouts remove plate material while leaving a connected web of ribs to carry load. This lowers mass, with the threaded rods taking the main axial load between bulkheads.</p>
+<div class="figs"><figure><img src="images/fligthcomputer.jpg" alt="Altimeter prototype on breadboard" loading="lazy"><figcaption>Altimeter prototype on breadboard</figcaption></figure></div>
+<p>A BMP388 barometer and Adafruit microSD reader run from an Arduino Nano, powered by a 7 V battery through a 5 V regulator from an ESC.</p>
+<div class="tw"><table><tr><td>Signal</td><td>Nano pin</td></tr><tr><td>BMP388 SDA / SCL (I²C)</td><td>A4 / A5</td></tr><tr><td>SD CS</td><td>D10</td></tr><tr><td>SD DI (MOSI) / DO (MISO)</td><td>D11 / D12</td></tr><tr><td>SD CLK</td><td>D13</td></tr><tr><td>Power and ground</td><td>5V / GND</td></tr></table></div>
+<p>Barometric altitude follows from pressure:</p>
+<div class="eq">h = 44330 [1 − (P/P<sub>0</sub>)<sup>0.1903</sup>] m</div>
+<p>Two cameras are epoxied on opposite sides to record separation and roll. My L1 rocket rolled heavily with its camera setup, and I expect the symmetric layout to reduce that.</p>
+<div class="ph">Avionics bay layout: coming soon<!-- replace this div with <img src="images/avbaylayout.jpg" alt="Avionics bay layout"> --></div>
+<h2>Recovery</h2>
+<p>A 50 in parachute targets 20 ft/s at touchdown, protected by a Nomex cloth and Greenfiber insulation. The shock cord anchors to the top fin-can centering ring and is at least three body lengths (about 12 ft). The extra length gives the separating sections more distance to slow down, which lowers snatch load and the chance of them colliding.</p>
+<div class="eq">v = √(2W / (ρ C<sub>D</sub> A))<br>W = 6.0 lbf, A = 13.6 ft², v = 20 ft/s requires C<sub>D</sub> ≈ 0.92<br>Landing energy ≤ ½(W/g)v² = 37 ft·lbf</div>
+<h2>Fin root bending analysis</h2>
+<p>Fins most often fail at the root. This is a first estimate, assuming a 10° angle of attack at maximum velocity and sea-level density. Fin geometry: root chord 8 in, tip chord 3.5 in, span 3.5 in.</p>
+<div class="eq">q = ½ρV² = ½ × 0.002377 × 715² = 608 psf<br>C<sub>Lα</sub> ≈ 2πAR / (2 + √(4 + AR²)) = 1.76 /rad (AR = 1.22)<br>N = q S C<sub>Lα</sub> α K = 608 × 0.140 × 1.76 × 0.175 × 1.36 ≈ 35 lbf<br>ȳ = (s/3)(c<sub>r</sub> + 2c<sub>t</sub>) / (c<sub>r</sub> + c<sub>t</sub>) = 1.52 in<br>M<sub>root</sub> = N ȳ ≈ 54 lbf·in</div>
+<p>K = 1 + r/(s + r) accounts for body interference. With a safety factor of 2, the design moment is 108 lbf·in. Root bending stress for the bare core is:</p>
+<div class="eq">σ = 6M / (c<sub>r</sub> t²)</div>
+<div class="tw"><table><tr><td>Core thickness</td><td>Stress at 108 lbf·in</td></tr><tr><td>1/8 in</td><td>5,180 psi</td></tr><tr><td>3/16 in</td><td>2,300 psi</td></tr></table></div>
+<h2>Effect of fiberglass</h2>
+<p>Face sheets sit farthest from the neutral axis, so a thin layer adds significant stiffness (per unit chord):</p>
+<div class="eq">D = E<sub>c</sub>t³/12 + E<sub>f</sub> t<sub>f</sub>(t + t<sub>f</sub>)²/2</div>
+<p>With assumed values (t = 0.125 in, t<sub>f</sub> = 0.008 in per face, E<sub>c</sub> = 1.2 Msi, E<sub>f</sub> = 2.5 Msi), bending stiffness rises about 1.9 times. For the thin-walled body tube, the gains in bending and torsion are approximately:</p>
+<div class="eq">EI<sub>new</sub>/EI<sub>old</sub> ≈ 1 + E<sub>g</sub>t<sub>g</sub> / (E<sub>p</sub>t<sub>p</sub>)<br>GJ<sub>new</sub>/GJ<sub>old</sub> ≈ 1 + G<sub>g</sub>t<sub>g</sub> / (G<sub>p</sub>t<sub>p</sub>)</div>
+<h2>Planned root bending test</h2>
+<p>Clamp the airframe with one fin horizontal and load it through a padded saddle 3 in from the root, in steps, while measuring tip deflection. Unload and check for permanent set or cracking.</p>
+<div class="tw"><table><tr><td>Safety factor</td><td>Moment</td><td>Weight at 3 in</td></tr><tr><td>1.5</td><td>81 lbf·in</td><td>27 lbf</td></tr><tr><td>2.0</td><td>108 lbf·in</td><td>36 lbf</td></tr></table></div>
+<h2>Finished rocket</h2>
+<p>I painted the rocket blue and yellow, inspired by the Blue Angels.</p>
+<div class="ph">Final rocket photo: coming soon<!-- replace this div with <img src="images/finalrocket.jpg" alt="Final rocket photo"> --></div>
+<h2>Flight performance</h2>
+<div class="ph">Predicted vs measured flight data: coming soon<!-- replace this div with <img src="images/flightperformance.jpg" alt="Predicted vs measured flight data"> --></div>
+<h2>Flight video</h2>
+<div class="ph">Flight video: coming soon<!-- replace with <video src="l2flightvideo.mp4" controls playsinline></video> --></div>
+<p><a href="index.html#projects">Back to projects</a></p>
 </main>
 </body>
 </html>
